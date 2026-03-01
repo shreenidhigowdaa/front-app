@@ -1,11 +1,19 @@
-import React from "react";
+import { useEffect, useState } from "react";
+import axios from "axios";
 
 function App() {
+  const [data, setData] = useState([]);
+
+  useEffect(() => {
+    axios.get("http://YOUR-EC2-IP:5000/data")
+      .then(res => setData(res.data))
+      .catch(err => console.log(err));
+  }, []);
+
   return (
-    <div style={{textAlign:"center", marginTop:"100px"}}>
-      <h1>Database Application</h1>
-      <p>Frontend Connected Successfully 🚀</p>
-      <button>Fetch Data</button>
+    <div>
+      <h1>Database Time</h1>
+      <pre>{JSON.stringify(data, null, 2)}</pre>
     </div>
   );
 }
